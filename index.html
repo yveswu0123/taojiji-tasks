@@ -11,43 +11,54 @@
 :root{--clay:#B34A2C;--glaze:#3F7896;--sand:#D9B480;--paper:#FFFFFF;--cream:#FBF3E6;--ink:#43221A;--on-clay:#FFFFFF;color-scheme:light;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:30}
 img{max-width:100%;display:block}
-h1,h2,p{margin:0}
+h1,h2,h3,p{margin:0}
 :focus-visible{outline:3px solid var(--glaze);outline-offset:3px}
-.wrap{max-width:640px;margin:0 auto;padding:0 20px}
-.top{background:var(--paper);color:var(--clay);padding:28px 0 24px;border-bottom:6px solid var(--clay)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;margin-bottom:22px}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+.top{padding:28px 0 24px;border-bottom:6px solid var(--clay);color:var(--clay)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;margin-bottom:20px}
 .brand img{width:40px;height:40px;border-radius:12px}
 .top h1{font-size:clamp(2.6rem,11vw,4rem);font-weight:900;line-height:1.15}
 .top p{margin-top:10px;font-weight:500;color:var(--ink)}
-.board{margin-top:28px;display:grid;gap:16px;list-style:none;padding:0}
-.task{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center;width:100%;background:var(--cream);border:3px solid var(--cream);border-radius:28px;padding:18px;box-shadow:0 10px 30px rgba(67,34,26,.15)}
-.task:focus-visible{outline:3px solid var(--glaze);outline-offset:3px}
-.num{aspect-ratio:4/5;border-radius:999px 999px 0 0;border:3px dashed var(--clay);display:grid;place-content:center;font-size:2.2rem;font-weight:900;color:var(--clay);background:var(--paper)}
-.task h2{font-size:1.45rem;font-weight:900;line-height:1.35}
-.task p{font-size:.95rem;color:var(--clay);font-weight:500}
-.task .st{display:inline-block;margin-top:8px;font-weight:700;font-size:.9rem;border:2px solid var(--clay);border-radius:99px;padding:0 .9em;color:var(--clay)}
-.task[aria-pressed="true"]{border-color:var(--clay)}
-.task[aria-pressed="true"] .num{border-style:solid;background:var(--clay);color:var(--on-clay);transform:rotate(-5deg);animation:press .35s ease-out}
-.task[aria-pressed="true"] .st{background:var(--clay);color:var(--on-clay)}
-@keyframes press{0%{transform:scale(1.4) rotate(-18deg);opacity:.3}100%{transform:scale(1) rotate(-5deg);opacity:1}}
-.bar{height:10px;border-radius:9px;background:var(--cream);margin:28px 0 8px;overflow:hidden}
+.prog{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);padding:12px 0 10px;border-bottom:1px solid var(--cream)}
+.bar{height:10px;border-radius:9px;background:var(--cream);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--clay);transition:width .3s}
-.status{font-weight:700;min-height:1.7em}
-.done{display:none;margin-top:12px;background:var(--glaze);color:#fff;border-radius:18px;padding:14px 18px;font-weight:700}
-.done.on{display:block}
+.status{font-weight:700;font-size:.95rem;margin-top:6px}
+.group{font-size:1.5rem;font-weight:900;color:var(--clay);margin:40px 0 14px}
+.q{background:var(--cream);border-radius:24px;padding:20px;margin-bottom:16px}
+.q h3{font-size:1.1rem;font-weight:700;line-height:1.6;display:flex;gap:12px}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--clay);color:var(--on-clay);display:grid;place-content:center;font-weight:900;font-size:1rem}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{display:flex;align-items:center;gap:12px;background:var(--paper);border:2px solid transparent;border-radius:16px;padding:12px 14px;cursor:pointer;font-weight:500}
+.opt:has(input:checked){border-color:var(--clay)}
+.opt input{width:20px;height:20px;accent-color:var(--clay);flex:none}
+.opt.right{border-color:var(--glaze);background:#EAF3F8}
+.opt.wrong{border-color:var(--clay);background:#FBE9E3}
+.fill{width:100%;margin-top:14px;font:inherit;font-size:1.1rem;padding:12px 14px;border-radius:16px;border:2px solid var(--paper);background:var(--paper);color:var(--ink)}
+.fill:focus{border-color:var(--clay);outline:none}
+.hint{font-size:.88rem;color:var(--clay);margin-top:8px}
+.res{margin-top:14px;border-top:2px dashed var(--sand);padding-top:12px;font-size:.95rem}
+.badge{display:inline-block;font-weight:900;border-radius:99px;padding:0 .9em;color:#fff;margin-right:8px}
+.badge.ok{background:var(--glaze)}.badge.no{background:var(--clay)}
+.res b{font-weight:700}
+.score{margin:28px 0 0;background:var(--clay);color:var(--on-clay);border-radius:24px;padding:22px;text-align:center}
+.score .big{font-size:2.4rem;font-weight:900;line-height:1.3}
+.go{display:block;width:100%;margin:28px 0 0;font:900 1.1rem inherit;font-family:inherit;padding:.8em;border-radius:99px;border:2px solid var(--clay);background:var(--clay);color:var(--on-clay);cursor:pointer}
+.go:disabled{background:var(--cream);color:var(--ink);border-color:var(--cream);cursor:not-allowed}
+.again{background:none;color:var(--clay);margin-top:12px}
+.end{height:56px}
 .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .modal.on{display:flex}
 .modal .box{max-width:380px;width:100%;background:var(--paper);border:3px solid var(--clay);border-radius:28px;padding:32px 24px;text-align:center;box-shadow:0 20px 50px rgba(67,34,26,.25);animation:pop .3s ease-out}
 .modal .mark{width:84px;height:84px;margin:0 auto 16px;border-radius:50%;background:var(--clay);color:var(--on-clay);display:grid;place-content:center;font-size:2.4rem;font-weight:900;transform:rotate(-6deg)}
 .modal h2{font-size:1.5rem;font-weight:900;line-height:1.5}
-.modal .ok{margin-top:22px;font:700 1rem inherit;font-family:inherit;cursor:pointer;border-radius:99px;padding:.6em 2em;border:2px solid var(--clay);background:var(--clay);color:var(--on-clay)}
+.modal p{margin-top:10px;font-weight:500}
+.modal .ok{width:auto;display:inline-block;margin-top:22px;padding:.6em 2em;font-size:1rem}
 @keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
-.reset{margin:18px 0 48px;background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;font:inherit;font-size:.9rem;padding:0}
-@media(max-width:420px){.task{grid-template-columns:68px 1fr;gap:14px}.num{font-size:1.8rem}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -55,44 +66,98 @@ h1,h2,p{margin:0}
 <div class="top"><div class="wrap">
   <div class="brand"><img src="img/icon.png" alt="">陶集吉 TAO JI JI</div>
   <h1>博物館闖關</h1>
-  <p>完成每個任務後，點一下該任務的卡片。</p>
+  <p>共 10 題，全部作答後按「送出答案」，送出後才會顯示答案。</p>
 </div></div>
 <div class="wrap">
-  <ul class="board" id="board"></ul>
-  <div class="bar"><i id="fill"></i></div>
-  <p class="status" id="status" role="status" aria-live="polite"></p>
-  <p class="done" id="done">你已經完成所有任務，可兌換一份精美紀念品。</p>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtext"><div class="box"><div class="mark" aria-hidden="true">吉</div><h2 id="mtext">你已經完成所有任務，可兌換一份精美紀念品。</h2><button class="ok" id="mclose" type="button">好的</button></div></div>
-  <button class="reset" id="reset" type="button">重新開始</button>
+  <div class="prog"><div class="bar"><i id="fill"></i></div><p class="status" id="status" role="status" aria-live="polite"></p></div>
+  <div id="quiz"></div>
+  <div class="score" id="score" hidden tabindex="-1"><p class="big" id="big"></p><p>答案和解析在每一題下面。</p></div>
+  <button class="go" id="submit" type="button" disabled>送出答案</button>
+  <button class="go again" id="again" type="button" hidden>重新作答</button>
+  <div class="end"></div>
 </div>
 </main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtext"><div class="box"><div class="mark" id="mmark" aria-hidden="true">吉</div><h2 id="mtext">你已經完成所有任務，可兌換一份精美紀念品。</h2><p id="msub" hidden></p><button class="go ok" id="mclose" type="button">好的</button></div></div>
+
 <script>
-const TASKS=[
- {n:'任務一',d:'任務內容待定'},
- {n:'任務二',d:'任務內容待定'},
- {n:'任務三',d:'任務內容待定'}
+const Q=[
+ {g:'選擇題',t:'mc',q:'新北市立鶯歌陶瓷博物館於哪一年正式開館，並成為臺灣第一座以陶瓷為主題的專業博物館？',o:['1980 年','1990 年','2000 年（民國 89 年）','2010 年'],a:2,e:'2000 年 11 月 26 日（民國 89 年 11 月 26 日）正式開館，是臺灣首座陶瓷專業博物館。'},
+ {t:'mc',q:'鶯歌陶瓷博物館的建築主要由哪位建築師（竹間聯合建築師事務所）主持設計？',o:['簡學義','姚仁喜','黃聲遠','張樞'],a:0,e:'由簡學義主持的竹間聯合建築師事務所設計，館舍以清水模與大片玻璃帷幕呈現。'},
+ {t:'mc',q:'在 1980 年代中後期至 1990 年代，鶯歌傳統陶瓷產業面臨成本上升、競爭與轉型壓力；興建陶瓷博物館與推動文化觀光，主要希望達到什麼目的？',o:['完全停止鶯歌所有陶瓷製造','協助產業從純代工製造轉向文化創意、品牌與觀光','將所有窯廠遷移至海外','只保留工業用耐火材料生產'],a:1,e:'面對產業外移與轉型挑戰，透過博物館與地方文化活動推動產業升級與文化觀光。'},
+ {t:'mc',q:'鶯歌早年能發展出陶瓷聚落，與下列哪一項自然與地理條件最相關？',o:['擁有大量珊瑚礁石灰岩','鄰近尖山等地的黏土原料，以及周遭煤礦、林木燃料與運輸條件','位於高海拔高山冰河地形區','缺乏水路與鐵路交通'],a:1,e:'尖山一帶的黏土、周遭的煤礦與林木資源，加上縱貫線鐵路與水運條件，奠定了製陶基礎。'},
+ {g:'填空題',t:'fill',q:'鶯歌陶瓷博物館建築的設計理念融入了自然四元素，分別是「土、水、＿＿、風」。',a:['火'],s:'火'},
+ {t:'fill',q:'博物館內介紹鶯歌兩百多年陶瓷歷史與發展脈絡的常設展廳，以臺灣閩南語的「＿＿＿」為主題命名。',a:['硘仔','回仔','迴仔','迥仔'],s:'硘仔鎮',h:'答案含罕見字，輸入同音字也可以。'},
+ {t:'fill',q:'鶯歌近世製陶文化的開端，可追溯至 19 世紀初期來自泉州磁灶的＿＿姓家族來到鶯歌大湖一帶發展。',a:['吳','吴'],s:'吳'},
+ {t:'fill',q:'鶯歌陶瓷產業在 1970 年代鋪設天然氣管線後，燃料逐漸由傳統煤炭轉向＿＿或電力燒製，並逐步向精緻化與精密陶瓷發展。',a:['瓦斯','天然氣','天然瓦斯'],s:'瓦斯'},
+ {g:'是非題',t:'tf',q:'鶯歌陶瓷博物館在 2000 年開館後，除了典藏與展示陶瓷文物，也肩負調查、保存與教育推廣臺灣陶瓷文化的任務。',a:true,e:'博物館兼具研究、典藏、展示、保存與教育推廣功能。'},
+ {t:'tf',q:'鶯歌陶瓷產業在發展過程中只生產傳統大型水缸，從未涉足日用碗盤、建築瓷磚或工業／精密陶瓷領域。',a:false,e:'鶯歌涵蓋日用陶瓷、建築陶瓷、工業陶瓷與藝術陶瓷等多元產品，並非只有單一製品。'}
 ];
-let got=[false,false,false];
-try{const v=JSON.parse(localStorage.getItem('tjj-tasks')||'null');if(Array.isArray(v)&&v.length===3)got=v.map(Boolean)}catch(e){}
 const $=id=>document.getElementById(id);
-$('board').innerHTML=TASKS.map((t,i)=>`<li><button class="task" type="button" data-i="${i}" aria-pressed="false"><span class="num">${i+1}</span><span><h2>${t.n}</h2><p>${t.d}</p><span class="st"></span></span></button></li>`).join('');
-function paint(){
-  const c=got.filter(Boolean).length;
-  document.querySelectorAll('.task').forEach(b=>{const i=+b.dataset.i;b.setAttribute('aria-pressed',got[i]);b.querySelector('.num').textContent=got[i]?'吉':i+1;b.querySelector('.st').textContent=got[i]?'已完成':'還沒完成'});
-  $('fill').style.width=(c/3*100)+'%';
-  $('status').textContent=`已完成 ${c} / 3 個任務`;
-  $('done').classList.toggle('on',c===3);
-  try{localStorage.setItem('tjj-tasks',JSON.stringify(got))}catch(e){}
+let done=false;
+const TF=[['true','○ 正確'],['false','✕ 錯誤']];
+$('quiz').innerHTML=Q.map((x,i)=>{
+  let body='';
+  if(x.t==='mc')body=`<div class="opts">${x.o.map((o,k)=>`<label class="opt"><input type="radio" name="q${i}" value="${k}">${'ABCD'[k]}．${o}</label>`).join('')}</div>`;
+  if(x.t==='tf')body=`<div class="opts">${TF.map(([v,l])=>`<label class="opt"><input type="radio" name="q${i}" value="${v}">${l}</label>`).join('')}</div>`;
+  if(x.t==='fill')body=`<input class="fill" type="text" name="q${i}" autocomplete="off" aria-label="第 ${i+1} 題答案" placeholder="輸入答案">${x.h?`<p class="hint">${x.h}</p>`:''}`;
+  return `${x.g?`<h2 class="group">${x.g}</h2>`:''}<div class="q" id="q${i}"><h3><span class="n">${i+1}</span><span>${x.q}</span></h3>${body}<div class="res" hidden></div></div>`;
+}).join('');
+const norm=s=>s.replace(/[\s鎮]/g,'');
+function get(i){const x=Q[i];
+  if(x.t==='fill')return document.querySelector(`input[name=q${i}]`).value.trim();
+  const c=document.querySelector(`input[name=q${i}]:checked`);return c?c.value:'';}
+function check(i){const x=Q[i],v=get(i);
+  if(x.t==='mc')return +v===x.a;
+  if(x.t==='tf')return (v==='true')===x.a;
+  return x.a.includes(norm(v));}
+function refresh(){
+  const n=Q.filter((_,i)=>get(i)!=='').length;
+  $('fill').style.width=(n/Q.length*100)+'%';
+  $('status').textContent=done?'已送出答案':`已作答 ${n} / ${Q.length} 題`;
+  const b=$('submit');b.disabled=n<Q.length;
+  b.textContent=n<Q.length?`還有 ${Q.length-n} 題沒作答`:'送出答案';
 }
-$('board').addEventListener('click',e=>{const b=e.target.closest('.task');if(!b)return;const i=+b.dataset.i;got[i]=!got[i];paint();if(got.every(Boolean))openM()});
+document.addEventListener('input',()=>{if(!done)refresh()});
+$('submit').onclick=()=>{
+  if(done)return;done=true;let score=0;
+  Q.forEach((x,i)=>{
+    const ok=check(i);if(ok)score++;
+    const card=$('q'+i),res=card.querySelector('.res'),v=get(i);
+    card.querySelectorAll('input').forEach(el=>el.disabled=true);
+    let ans,mine;
+    if(x.t==='mc'){ans=`${'ABCD'[x.a]}．${x.o[x.a]}`;mine=v===''?'未作答':`${'ABCD'[+v]}．${x.o[+v]}`;
+      card.querySelectorAll('.opt').forEach((l,k)=>{if(k===x.a)l.classList.add('right');else if(String(k)===v)l.classList.add('wrong')});}
+    else if(x.t==='tf'){ans=x.a?'○ 正確':'✕ 錯誤';mine=v===''?'未作答':(v==='true'?'○ 正確':'✕ 錯誤');
+      card.querySelectorAll('.opt').forEach(l=>{const val=l.querySelector('input').value;if((val==='true')===x.a)l.classList.add('right');else if(val===v)l.classList.add('wrong')});}
+    else{ans=x.s;mine=v||'未作答';}
+    res.hidden=false;
+    res.innerHTML=`<span class="badge ${ok?'ok':'no'}">${ok?'答對了':'答錯了'}</span>${ok?'':`你的答案：${mine}　`}<b>正確答案：${ans}</b>${x.e?`<p>${x.e}</p>`:''}`;
+  });
+  $('big').textContent=`你答對 ${score} / ${Q.length} 題`;
+  $('score').hidden=false;$('submit').hidden=true;$('again').hidden=false;
+  refresh();$('score').scrollIntoView({block:'center'});
+  openM(score===Q.length);
+};
+$('again').onclick=()=>{
+  done=false;
+  document.querySelectorAll('#quiz input').forEach(el=>{el.disabled=false;if(el.type==='radio')el.checked=false;else el.value=''});
+  document.querySelectorAll('.opt').forEach(l=>l.classList.remove('right','wrong'));
+  document.querySelectorAll('.res').forEach(r=>{r.hidden=true;r.innerHTML=''});
+  $('score').hidden=true;$('submit').hidden=false;$('again').hidden=true;
+  refresh();window.scrollTo({top:0});
+};
 const M=$('modal');let lastF;
-function openM(){lastF=document.activeElement;M.classList.add('on');$('mclose').focus()}
-function closeM(){M.classList.remove('on');if(lastF)lastF.focus()}
+function openM(win){lastF=document.activeElement;
+  $('mmark').textContent=win?'吉':'惜';$('mmark').style.background=win?'':'var(--glaze)';
+  $('mtext').textContent=win?'你已經完成所有任務，可兌換一份精美紀念品。':'真可惜，有題目答錯了。';
+  $('msub').hidden=win;$('msub').textContent='答對全部題目才能兌換紀念品。看看解析，再挑戰一次吧！';
+  $('mclose').textContent=win?'好的':'看解析';
+  M.classList.add('on');$('mclose').focus()}
+function closeM(){M.classList.remove('on');if(lastF&&lastF.focus)lastF.focus()}
 $('mclose').onclick=closeM;M.addEventListener('click',e=>{if(e.target===M)closeM()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
-$('reset').onclick=()=>{got=[false,false,false];paint()};
-paint();
-document.getElementById('fav').href=document.querySelector('.brand img').src;
+refresh();
+$('fav').href=document.querySelector('.brand img').src;
 </script>
 </body>
 </html>
