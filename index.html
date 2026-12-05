@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>陶集吉｜闖關小任務</title>
+<title>陶集吉｜博物館闖關</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -48,22 +48,22 @@ h1,h2,p{margin:0}
 <main>
 <div class="top"><div class="wrap">
   <div class="brand"><img src="img/icon.png" alt="">陶集吉 TAO JI JI</div>
-  <h1>闖關小任務</h1>
-  <p>走在鶯歌的路上，完成三個小任務。完成一個，就點一下。</p>
+  <h1>博物館闖關</h1>
+  <p>完成每個任務後，點一下該任務的卡片。</p>
 </div></div>
 <div class="wrap">
   <ul class="board" id="board"></ul>
   <div class="bar"><i id="fill"></i></div>
   <p class="status" id="status" role="status" aria-live="polite"></p>
-  <p class="done" id="done">三個任務都完成了！</p>
+  <p class="done" id="done">所有任務都完成了！</p>
   <button class="reset" id="reset" type="button">重新開始</button>
 </div>
 </main>
 <script>
 const TASKS=[
- {n:'找一根鶯歌的煙囪',d:'抬頭看看，老窯廠留下的紅磚煙囪在哪裡？'},
- {n:'找一個陶瓷圖案',d:'牆上、路上、招牌上，都可能藏著陶瓷的圖案。'},
- {n:'和你的作品合照',d:'做完自己的陶，記得和它拍一張。'}
+ {n:'任務一',d:'任務內容待定'},
+ {n:'任務二',d:'任務內容待定'},
+ {n:'任務三',d:'任務內容待定'}
 ];
 let got=[false,false,false];
 try{const v=JSON.parse(localStorage.getItem('tjj-tasks')||'null');if(Array.isArray(v)&&v.length===3)got=v.map(Boolean)}catch(e){}
