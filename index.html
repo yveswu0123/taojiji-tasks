@@ -8,12 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--clay:#B34A2C;--glaze:#3F7896;--sand:#D9B480;--paper:#FFFFFF;--cream:#FBF3E6;--ink:#43221A;--on-clay:#FFFFFF;color-scheme:light;
+:root{--clay:#B34A2C;--glaze:#3F7896;--sand:#D9B480;--bg:#EBD6B5;--paper:#FFFFFF;--cream:#FBF3E6;--ink:#43221A;--on-clay:#FFFFFF;color-scheme:light;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:30}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
 img{max-width:100%;display:block}
 h1,h2,h3,p{margin:0}
 :focus-visible{outline:3px solid var(--glaze);outline-offset:3px}
@@ -23,8 +23,8 @@ h1,h2,h3,p{margin:0}
 .brand img{width:40px;height:40px;border-radius:12px}
 .top h1{font-size:clamp(2.6rem,11vw,4rem);font-weight:900;line-height:1.15}
 .top p{margin-top:10px;font-weight:500;color:var(--ink)}
-.prog{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);padding:12px 0 10px;border-bottom:1px solid var(--cream)}
-.bar{height:10px;border-radius:9px;background:var(--cream);overflow:hidden}
+.prog{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);color:var(--ink);padding:12px 0 10px;border-bottom:1px solid rgba(67,34,26,.15)}
+.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.7);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--clay);transition:width .3s}
 .status{font-weight:700;font-size:.95rem;margin-top:6px}
 .group{font-size:1.5rem;font-weight:900;color:var(--clay);margin:40px 0 14px}
@@ -45,19 +45,27 @@ h1,h2,h3,p{margin:0}
 .badge{display:inline-block;font-weight:900;border-radius:99px;padding:0 .9em;color:#fff;margin-right:8px}
 .badge.ok{background:var(--glaze)}.badge.no{background:var(--clay)}
 .res b{font-weight:700}
-.score{margin:28px 0 0;background:var(--clay);color:var(--on-clay);border-radius:24px;padding:22px;text-align:center}
+.score{margin:28px 0 0;background:var(--paper);color:var(--clay);border-radius:24px;padding:22px;text-align:center}
 .score .big{font-size:2.4rem;font-weight:900;line-height:1.3}
-.go{display:block;width:100%;margin:28px 0 0;font:900 1.1rem inherit;font-family:inherit;padding:.8em;border-radius:99px;border:2px solid var(--clay);background:var(--clay);color:var(--on-clay);cursor:pointer}
-.go:disabled{background:var(--cream);color:var(--ink);border-color:var(--cream);cursor:not-allowed}
+.go{display:block;width:100%;margin:28px 0 0;font:900 1.1rem inherit;font-family:inherit;padding:.8em;border-radius:99px;border:2px solid var(--clay);background:var(--clay);color:#fff;cursor:pointer}
+.go:disabled{background:rgba(67,34,26,.08);color:var(--ink);border-color:rgba(67,34,26,.25);cursor:not-allowed}
 .again{background:none;color:var(--clay);margin-top:12px}
 .end{height:56px}
+.pbrand{margin:28px 0 0;color:var(--clay)}
+.pcard{background:var(--paper);border:3px solid var(--sand);border-radius:28px;padding:30px 22px;text-align:center;margin-top:22px}
+.pmark{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-content:center;font-size:2.8rem;font-weight:900;transform:rotate(-6deg)}
+.pcard h1{font-size:2.2rem;font-weight:900;color:var(--clay);line-height:1.3}
+.psub{font-weight:700}
+.pdate{margin-top:18px;font-weight:500}
+.pclock{font-size:2.4rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.3}
+.pnote{margin-top:16px;font-size:.92rem;color:var(--clay);font-weight:500}
 .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .modal.on{display:flex}
 .modal .box{max-width:380px;width:100%;background:var(--paper);border:3px solid var(--clay);border-radius:28px;padding:32px 24px;text-align:center;box-shadow:0 20px 50px rgba(67,34,26,.25);animation:pop .3s ease-out}
 .modal .mark{width:84px;height:84px;margin:0 auto 16px;border-radius:50%;background:var(--clay);color:var(--on-clay);display:grid;place-content:center;font-size:2.4rem;font-weight:900;transform:rotate(-6deg)}
 .modal h2{font-size:1.5rem;font-weight:900;line-height:1.5}
 .modal p{margin-top:10px;font-weight:500}
-.modal .ok{width:auto;display:inline-block;margin-top:22px;padding:.6em 2em;font-size:1rem}
+.modal .ok{background:var(--clay);color:#fff;border-color:var(--clay);width:auto;display:inline-block;margin-top:22px;padding:.6em 2em;font-size:1rem}
 @keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -70,15 +78,29 @@ h1,h2,h3,p{margin:0}
   <p>共 12 題，全部作答後按「送出答案」，送出後才會顯示答案。</p>
 </div></div>
 <div class="wrap">
+  <button class="go again" id="topass" type="button" hidden>前往證明頁</button>
   <div class="prog"><div class="bar"><i id="fill"></i></div><p class="status" id="status" role="status" aria-live="polite"></p></div>
   <div id="quiz"></div>
-  <div class="score" id="score" hidden tabindex="-1"><p class="big" id="big"></p><p>答案和解析在每一題下面。</p></div>
+  <div class="score" id="score" hidden tabindex="-1"><p class="big" id="big"></p><p>答對的題目會顯示答案和解析。</p></div>
   <button class="go" id="submit" type="button" disabled>送出答案</button>
   <button class="go again" id="again" type="button" hidden>重新作答</button>
   <div class="end"></div>
 </div>
 </main>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtext"><div class="box"><div class="mark" id="mmark" aria-hidden="true">吉</div><h2 id="mtext">你已經完成所有任務，可兌換一份精美紀念品。</h2><p id="msub" hidden></p><button class="go ok" id="mclose" type="button">好的</button></div></div>
+<section id="proof" hidden><div class="wrap">
+  <div class="brand pbrand"><img id="plogo" alt="">陶集吉 TAO JI JI</div>
+  <div class="pcard">
+    <div class="pmark" aria-hidden="true">吉</div>
+    <h1>完成證明</h1>
+    <p class="psub">博物館闖關｜12 題全數答對</p>
+    <p class="pdate" id="pdate"></p>
+    <p class="pclock" id="pclock" aria-hidden="true"></p>
+    <p class="pnote">請出示這一頁給工作人員。</p>
+  </div>
+  <button class="go again" id="pback" type="button">返回</button>
+  <div class="end"></div>
+</div></section>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtext"><div class="box"><div class="mark" id="mmark" aria-hidden="true">吉</div><h2 id="mtext">恭喜，全部答對！</h2><p id="msub" hidden></p><button class="go ok" id="mclose" type="button">好的</button></div></div>
 
 <script>
 const Q=[{"t":"mc","q":"做陶瓷最基本的材料是什麼？","o":["麵粉","黏土","木頭"],"a":1,"e":"把黏土成形、裝飾後燒成陶瓷。","g":"第一關：陶瓷怎麼做？","gs":"1 樓 115 展廳「化泥成形」"},
@@ -128,20 +150,21 @@ $('submit').onclick=()=>{
     card.querySelectorAll('input').forEach(el=>el.disabled=true);
     let ans,mine;
     if(x.t==='mc'){ans=`${'ABCD'[x.a]}．${x.o[x.a]}`;mine=v===''?'未作答':`${'ABCD'[+v]}．${x.o[+v]}`;
-      card.querySelectorAll('.opt').forEach((l,k)=>{if(k===x.a)l.classList.add('right');else if(String(k)===v)l.classList.add('wrong')});}
+      card.querySelectorAll('.opt').forEach((l,k)=>{if(k===x.a&&ok)l.classList.add('right');else if(String(k)===v)l.classList.add('wrong')});}
     else if(x.t==='tf'){ans=x.a?'○ 正確':'✕ 錯誤';mine=v===''?'未作答':(v==='true'?'○ 正確':'✕ 錯誤');
-      card.querySelectorAll('.opt').forEach(l=>{const val=l.querySelector('input').value;if((val==='true')===x.a)l.classList.add('right');else if(val===v)l.classList.add('wrong')});}
+      card.querySelectorAll('.opt').forEach(l=>{const val=l.querySelector('input').value;if((val==='true')===x.a&&ok)l.classList.add('right');else if(val===v)l.classList.add('wrong')});}
     else{ans=x.s;mine=v||'未作答';}
     res.hidden=false;
-    res.innerHTML=`<span class="badge ${ok?'ok':'no'}">${ok?'答對了':'答錯了'}</span>${ok?'':`你的答案：${mine}　`}<b>正確答案：${ans}</b>${x.e?`<p>${x.e}</p>`:''}`;
+    res.innerHTML=`<span class="badge ${ok?'ok':'no'}">${ok?'答對了':'答錯了'}</span>${ok?`<b>正確答案：${ans}</b>${x.e?`<p>${x.e}</p>`:''}`:`你的答案：${mine}。再想一想，這題還沒答對。`}`;
   });
   $('big').textContent=`你答對 ${score} / ${Q.length} 題`;
   $('score').hidden=false;$('submit').hidden=true;$('again').hidden=false;
   refresh();$('score').scrollIntoView({block:'center'});
+  if(score===Q.length){savePass();$('topass').hidden=false}
   openM(score===Q.length);
 };
 $('again').onclick=()=>{
-  done=false;
+  done=false;passMem=false;try{localStorage.removeItem('tjj-pass')}catch(e){}$('topass').hidden=true;
   document.querySelectorAll('#quiz input').forEach(el=>{el.disabled=false;if(el.type==='radio')el.checked=false;else el.value=''});
   document.querySelectorAll('.opt').forEach(l=>l.classList.remove('right','wrong'));
   document.querySelectorAll('.res').forEach(r=>{r.hidden=true;r.innerHTML=''});
@@ -149,15 +172,27 @@ $('again').onclick=()=>{
   refresh();window.scrollTo({top:0});
 };
 const M=$('modal');let lastF;
-function openM(win){lastF=document.activeElement;
+function openM(win){lastF=document.activeElement;winMode=win;
   $('mmark').textContent=win?'吉':'惜';$('mmark').style.background=win?'':'var(--glaze)';
-  $('mtext').textContent=win?'你已經完成所有任務，可兌換一份精美紀念品。':'真可惜，有題目答錯了。';
-  $('msub').hidden=win;$('msub').textContent='答對全部題目才能兌換紀念品。看看解析，再挑戰一次吧！';
-  $('mclose').textContent=win?'好的':'看解析';
+  $('mtext').textContent=win?'恭喜，全部答對！':'真可惜，有題目答錯了。';
+  $('msub').hidden=win;$('msub').textContent='答對全部題目才能兌換紀念品。看看哪幾題答錯，再挑戰一次吧！';
+  $('mclose').textContent=win?'前往證明頁':'看結果';
   M.classList.add('on');$('mclose').focus()}
 function closeM(){M.classList.remove('on');if(lastF&&lastF.focus)lastF.focus()}
-$('mclose').onclick=closeM;M.addEventListener('click',e=>{if(e.target===M)closeM()});
+$('mclose').onclick=()=>{const w=winMode;closeM();if(w)showProof()};M.addEventListener('click',e=>{if(e.target===M)closeM()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+let winMode=false,passMem=false,timer;
+const P=$('proof'),MAIN=document.querySelector('main');
+$('plogo').src=document.querySelector('.brand img').src;
+function savePass(){passMem=true;try{localStorage.setItem('tjj-pass','1')}catch(e){}}
+function passed(){if(passMem)return true;try{return !!localStorage.getItem('tjj-pass')}catch(e){return false}}
+function tick(){const d=new Date();$('pdate').textContent=d.toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'});$('pclock').textContent=d.toLocaleTimeString('zh-TW',{hour12:false})}
+function showProof(){if(!passed())return;MAIN.hidden=true;P.hidden=false;try{location.hash='proof'}catch(e){}window.scrollTo(0,0);tick();clearInterval(timer);timer=setInterval(tick,1000)}
+function hideProof(){clearInterval(timer);P.hidden=true;MAIN.hidden=false;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}window.scrollTo(0,0)}
+$('pback').onclick=hideProof;$('topass').onclick=showProof;
+window.addEventListener('hashchange',()=>{if(location.hash==='#proof'&&passed()&&P.hidden)showProof();else if(location.hash!=='#proof'&&!P.hidden)hideProof()});
+if(passed())$('topass').hidden=false;
+if(location.hash==='#proof'&&passed())showProof();
 refresh();
 $('fav').href=document.querySelector('.brand img').src;
 </script>
