@@ -28,6 +28,7 @@ h1,h2,h3,p{margin:0}
 .bar i{display:block;height:100%;width:0;background:var(--clay);transition:width .3s}
 .status{font-weight:700;font-size:.95rem;margin-top:6px}
 .group{font-size:1.5rem;font-weight:900;color:var(--clay);margin:40px 0 14px}
+.group small{display:block;font-size:.9rem;font-weight:500;color:var(--ink);margin-top:2px}
 .q{background:var(--cream);border-radius:24px;padding:20px;margin-bottom:16px}
 .q h3{font-size:1.1rem;font-weight:700;line-height:1.6;display:flex;gap:12px}
 .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--clay);color:var(--on-clay);display:grid;place-content:center;font-weight:900;font-size:1rem}
@@ -66,7 +67,7 @@ h1,h2,h3,p{margin:0}
 <div class="top"><div class="wrap">
   <div class="brand"><img src="img/icon.png" alt="">陶集吉 TAO JI JI</div>
   <h1>博物館闖關</h1>
-  <p>共 10 題，全部作答後按「送出答案」，送出後才會顯示答案。</p>
+  <p>共 12 題，全部作答後按「送出答案」，送出後才會顯示答案。</p>
 </div></div>
 <div class="wrap">
   <div class="prog"><div class="bar"><i id="fill"></i></div><p class="status" id="status" role="status" aria-live="polite"></p></div>
@@ -80,17 +81,18 @@ h1,h2,h3,p{margin:0}
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtext"><div class="box"><div class="mark" id="mmark" aria-hidden="true">吉</div><h2 id="mtext">你已經完成所有任務，可兌換一份精美紀念品。</h2><p id="msub" hidden></p><button class="go ok" id="mclose" type="button">好的</button></div></div>
 
 <script>
-const Q=[
- {g:'選擇題',t:'mc',q:'新北市立鶯歌陶瓷博物館於哪一年正式開館，並成為臺灣第一座以陶瓷為主題的專業博物館？',o:['1980 年','1990 年','2000 年（民國 89 年）','2010 年'],a:2,e:'2000 年 11 月 26 日（民國 89 年 11 月 26 日）正式開館，是臺灣首座陶瓷專業博物館。'},
- {t:'mc',q:'鶯歌陶瓷博物館的建築主要由哪位建築師（竹間聯合建築師事務所）主持設計？',o:['簡學義','姚仁喜','黃聲遠','張樞'],a:0,e:'由簡學義主持的竹間聯合建築師事務所設計，館舍以清水模與大片玻璃帷幕呈現。'},
- {t:'mc',q:'在 1980 年代中後期至 1990 年代，鶯歌傳統陶瓷產業面臨成本上升、競爭與轉型壓力；興建陶瓷博物館與推動文化觀光，主要希望達到什麼目的？',o:['完全停止鶯歌所有陶瓷製造','協助產業從純代工製造轉向文化創意、品牌與觀光','將所有窯廠遷移至海外','只保留工業用耐火材料生產'],a:1,e:'面對產業外移與轉型挑戰，透過博物館與地方文化活動推動產業升級與文化觀光。'},
- {t:'mc',q:'鶯歌早年能發展出陶瓷聚落，與下列哪一項自然與地理條件最相關？',o:['擁有大量珊瑚礁石灰岩','鄰近尖山等地的黏土原料，以及周遭煤礦、林木燃料與運輸條件','位於高海拔高山冰河地形區','缺乏水路與鐵路交通'],a:1,e:'尖山一帶的黏土、周遭的煤礦與林木資源，加上縱貫線鐵路與水運條件，奠定了製陶基礎。'},
- {g:'填空題',t:'fill',q:'鶯歌陶瓷博物館建築的設計理念融入了自然四元素，分別是「土、水、＿＿、風」。',a:['火'],s:'火'},
- {t:'fill',q:'博物館內介紹鶯歌兩百多年陶瓷歷史與發展脈絡的常設展廳，以臺灣閩南語的「＿＿＿」為主題命名。',a:['硘仔','回仔','迴仔','迥仔'],s:'硘仔鎮',h:'答案含罕見字，輸入同音字也可以。'},
- {t:'fill',q:'鶯歌近世製陶文化的開端，可追溯至 19 世紀初期來自泉州磁灶的＿＿姓家族來到鶯歌大湖一帶發展。',a:['吳','吴'],s:'吳'},
- {t:'fill',q:'鶯歌陶瓷產業在 1970 年代鋪設天然氣管線後，燃料逐漸由傳統煤炭轉向＿＿或電力燒製，並逐步向精緻化與精密陶瓷發展。',a:['瓦斯','天然氣','天然瓦斯'],s:'瓦斯'},
- {g:'是非題',t:'tf',q:'鶯歌陶瓷博物館在 2000 年開館後，除了典藏與展示陶瓷文物，也肩負調查、保存與教育推廣臺灣陶瓷文化的任務。',a:true,e:'博物館兼具研究、典藏、展示、保存與教育推廣功能。'},
- {t:'tf',q:'鶯歌陶瓷產業在發展過程中只生產傳統大型水缸，從未涉足日用碗盤、建築瓷磚或工業／精密陶瓷領域。',a:false,e:'鶯歌涵蓋日用陶瓷、建築陶瓷、工業陶瓷與藝術陶瓷等多元產品，並非只有單一製品。'}
+const Q=[{"t":"mc","q":"做陶瓷最基本的材料是什麼？","o":["麵粉","黏土","木頭"],"a":1,"e":"把黏土成形、裝飾後燒成陶瓷。","g":"第一關：陶瓷怎麼做？","gs":"1 樓 115 展廳「化泥成形」"},
+ {"t":"mc","q":"黏土做好形狀、裝飾後，要經過什麼才會變成陶瓷？","o":["放進冰箱冰","泡在水裡","放進窯爐燒"],"a":2,"e":"用燃料或窯爐燒成。"},
+ {"t":"mc","q":"下面哪一種是臺灣早期真的有的窯？","o":["企鵝窯","長頸鹿窯","蛇窯"],"a":2,"e":"早期有包仔窯、蛇窯、目仔窯等。"},
+ {"t":"mc","q":"陶瓷表面那層亮亮的東西叫什麼？","o":["膠水","釉藥","蠟筆"],"a":1,"e":"展區介紹燃料、黏土、技法、釉藥、窯爐。"},
+ {"t":"mc","q":"臺灣大約從多久以前就開始做陶器？","o":["60 年前","600 年前","6000 年前"],"a":2,"e":"約 6,000 年前的新石器時代。","g":"第二關：生活裡的陶瓷","gs":"2 樓 201 展廳「回看所來處」"},
+ {"t":"mc","q":"入口的「臺灣陶瓷分佈地圖」，介紹哪兩個地方的技術影響臺灣？","o":["中國和日本","美國和法國","埃及和印度"],"a":0,"e":"觸碰面板可以了解。"},
+ {"t":"mc","q":"鶯歌的製陶技術，最早是由誰帶來的？","o":["荷蘭商人","漢人移民","外星人"],"a":1,"e":"19 世紀初期漢人移民帶來。","g":"第三關：鶯歌的故事","gs":"2 樓 202 展廳「硘仔鎮」"},
+ {"t":"mc","q":"展廳名稱「硘仔鎮」的「硘仔」是指什麼？","o":["糖果","汽車","陶瓷器"],"a":2,"e":"閩南語的陶瓷器。"},
+ {"t":"mc","q":"這個展廳帶我們依序認識哪些陶瓷？","o":["史前 → 原住民族 → 當代","當代 → 未來 → 太空","只有當代"],"a":0,"e":"從史前走到當代。","g":"第四關：很久很久以前","gs":"2 樓 203 展廳「穿越時空之旅」"},
+ {"t":"mc","q":"史前陶器除了盛水、煮東西，還會用在哪裡？","o":["當手機","祭祀和陪葬","當輪胎"],"a":1,"e":"生活與儀式都會用到。"},
+ {"t":"mc","q":"展覽中，壺和甕跟下面哪一個信仰有關？","o":["聖誕老人","月下老人","阿立祖"],"a":2,"e":"「壺甕與阿立祖信仰」單元。"},
+ {"t":"mc","q":"陶瓷除了做碗盤、蓋房子，還可以做什麼？","o":["衣服的布料","科技產品的材料和零件","食物"],"a":1,"e":"是工業科技常見的材料與元件。","g":"第五關：未來的陶瓷","gs":"2 樓 204 展廳「未來預言」"}
 ];
 const $=id=>document.getElementById(id);
 let done=false;
@@ -100,7 +102,7 @@ $('quiz').innerHTML=Q.map((x,i)=>{
   if(x.t==='mc')body=`<div class="opts">${x.o.map((o,k)=>`<label class="opt"><input type="radio" name="q${i}" value="${k}">${'ABCD'[k]}．${o}</label>`).join('')}</div>`;
   if(x.t==='tf')body=`<div class="opts">${TF.map(([v,l])=>`<label class="opt"><input type="radio" name="q${i}" value="${v}">${l}</label>`).join('')}</div>`;
   if(x.t==='fill')body=`<input class="fill" type="text" name="q${i}" autocomplete="off" aria-label="第 ${i+1} 題答案" placeholder="輸入答案">${x.h?`<p class="hint">${x.h}</p>`:''}`;
-  return `${x.g?`<h2 class="group">${x.g}</h2>`:''}<div class="q" id="q${i}"><h3><span class="n">${i+1}</span><span>${x.q}</span></h3>${body}<div class="res" hidden></div></div>`;
+  return `${x.g?`<h2 class="group">${x.g}<small>${x.gs}</small></h2>`:''}<div class="q" id="q${i}"><h3><span class="n">${i+1}</span><span>${x.q}</span></h3>${body}<div class="res" hidden></div></div>`;
 }).join('');
 const norm=s=>s.replace(/[\s鎮]/g,'');
 function get(i){const x=Q[i];
